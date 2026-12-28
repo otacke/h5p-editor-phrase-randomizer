@@ -74,7 +74,7 @@ export default class PhraseRandomizerSolutionSelectField {
     (newOptions?.options ?? []).forEach((newOption) => {
       const newOptionDOM = document.createElement('option');
       newOptionDOM.setAttribute('value', newOption?.value);
-      newOptionDOM.innerText = Util.purifyHTML(newOption?.label);
+      newOptionDOM.innerText = Util.toPlainText(newOption?.label);
       this.selectDOM.append(newOptionDOM);
     });
 
@@ -91,7 +91,7 @@ export default class PhraseRandomizerSolutionSelectField {
       return;
     }
 
-    options[index].innerText = Util.purifyHTML(label);
+    options[index].innerText = Util.toPlainText(label);
     this.selectDOM.dispatchEvent(new Event('change'));
   }
 

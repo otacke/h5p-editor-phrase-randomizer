@@ -28,30 +28,6 @@ export default class Util {
   }
 
   /**
-   * Retrieve string without HTML tags.
-   * @param {string} html Input string.
-   * @returns {string} Output string.
-   */
-  static stripHTML(html) {
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    return div.textContent || div.innerText || '';
-  }
-
-  /**
-   * HTML decode and strip HTML.
-   * @param {string|object} html html.
-   * @returns {string} html value.
-   */
-  static purifyHTML(html) {
-    if (typeof html !== 'string') {
-      return '';
-    }
-
-    return Util.stripHTML(decode(html));
-  }
-
-  /**
    * Capitalize text.
    * @param {string} text Text to be capitalized.
    * @returns {string} Capitalized text.
@@ -123,5 +99,29 @@ export default class Util {
     }
 
     return html;
+  }
+
+  /**
+   * Decode HTML entities and strip HTML tags until none are left, so the result is safe as text and as HTML.
+   * @param {string} input Text, may contain HTML and HTML entities.
+   * @returns {string} Plain text.
+   */
+  static toPlainText(input) {
+    if (typeof input !== 'string') {
+      return '';
+    }
+
+    // Template content is inert, so no scripts or event handlers will run while parsing
+    const template = document.createElement('template');
+
+    let text = input;
+    let previousText;
+    do {
+      previousText = text;
+      template.innerHTML = previousText;
+      text = template.content.textContent;
+    } while (text !== previousText);
+
+    return text;
   }
 }

@@ -119,7 +119,7 @@ export default class PhraseRandomizerTextualEditor {
 
     const labels = Util.findWidgetInstance(item, 'options')?.getValue() ?? [''];
     lineParts.push(
-      labels.map((item) => Util.purifyHTML(item)).join('\n'),
+      labels.map((item) => Util.toPlainText(item)).join('\n'),
     );
 
     const title = Util.findWidgetInstance(item, 'title')?.value;

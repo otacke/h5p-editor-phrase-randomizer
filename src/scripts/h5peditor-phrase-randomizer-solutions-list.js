@@ -315,7 +315,7 @@ export default class PhraseRandomizerSolutionsList {
         .replace(/@number/g, index + 1);
       const segmentText = this.dictionary.get('l10n.segment')
         .replace(/@number/g, error.segmentIndex + 1);
-      const labelText = Util.purifyHTML(
+      const labelText = Util.toPlainText(
         this.dictionary.get('l10n.label').replace(/@text/g, error.label),
       );
 
